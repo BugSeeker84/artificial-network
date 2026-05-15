@@ -1,0 +1,53 @@
+cabal-version:      2.2
+name:               artificial-network
+version:            0.1.0.0
+synopsis:           Insurance network solver
+description:        Find the minimum subset of insurers contributing exactly 100%
+                    underwriting capital for a given input value, based on a
+                    network definition.
+license:            MIT
+author:             Kevin Lee
+maintainer:         kevin.lee.wk@outlook.com
+build-type:         Simple
+extra-source-files: README.md
+                    examples/example.network
+
+common warnings
+    ghc-options: -Wall
+                 -Wcompat
+                 -Widentities
+                 -Wincomplete-record-updates
+                 -Wincomplete-uni-patterns
+                 -Wpartial-fields
+                 -Wredundant-constraints
+
+library
+    import:           warnings
+    exposed-modules:  ArtificialNetwork.Types
+                      ArtificialNetwork.Parser
+                      ArtificialNetwork.Solver
+    build-depends:    base       >= 4.14 && < 5
+                    , megaparsec >= 9    && < 10
+                    , containers >= 0.6  && < 0.8
+    hs-source-dirs:   src
+    default-language: Haskell2010
+
+executable artificial-network
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base               >= 4.14 && < 5
+                    , artificial-network
+    hs-source-dirs:   app
+    default-language: Haskell2010
+
+test-suite artificial-network-test
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    other-modules:    ArtificialNetwork.ParserSpec
+                      ArtificialNetwork.SolverSpec
+    build-depends:    base               >= 4.14 && < 5
+                    , artificial-network
+                    , hspec              >= 2.7  && < 3
+    default-language: Haskell2010
